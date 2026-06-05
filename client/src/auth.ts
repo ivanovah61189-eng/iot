@@ -1,3 +1,6 @@
+// Replace this with your actual deployed Render/Railway backend URL in production
+const BACKEND_URL = 'https://iot-backend-placeholder.onrender.com';
+
 const API_BASE = '/api/auth';
 const TOKEN_KEY = 'mqtt_auth_token';
 const USER_KEY = 'mqtt_user';
@@ -28,7 +31,13 @@ export async function apiFetch(url: string, options: RequestInit = {}): Promise<
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
-  const res = await fetch(url, {
+
+  // Resolve absolute API URL when running on GitHub Pages
+  const targetUrl = window.location.hostname.includes('github.io')
+    ? `${BACKEND_URL}${url}`
+    : url;
+
+  const res = await fetch(targetUrl, {
     ...options,
     headers: {
       ...headers,
